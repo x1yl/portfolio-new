@@ -15,6 +15,7 @@ export type Project = {
   live?: string;
   repo?: string;
   image?: string;
+  imageDark?: string;
   imageAlt?: string;
   featured?: boolean;
   sections: ProjectSection[];
@@ -122,6 +123,7 @@ export const PROJECTS: Project[] = [
     live: "https://college.kevinzheng.fyi",
     repo: "https://github.com/x1yl/college",
     image: "/projects/college-tracker.webp",
+    imageDark: "/projects/college-tracker-dark.webp",
     imageAlt:
       "College Application Tracker dashboard showing five colleges, deadlines, and application progress",
     featured: true,
@@ -167,6 +169,7 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Next.js", "tRPC", "Prisma", "React", "Tailwind CSS"],
     live: "https://bthsaction.org/",
     image: "/projects/bths-action.webp",
+    imageDark: "/projects/bths-action-dark.webp",
     imageAlt:
       "BTHS Action homepage with a photo of club members in a school hallway",
     featured: true,
@@ -211,6 +214,7 @@ export const PROJECTS: Project[] = [
     live: "https://sat.kevinzheng.fyi",
     repo: "https://github.com/x1yl/sat",
     image: "/projects/sat-practice.webp",
+    imageDark: "/projects/sat-practice-dark.webp",
     imageAlt:
       "SAT Practice section picker showing SAT and PSAT math and English question banks",
     sections: [
@@ -255,6 +259,7 @@ export const PROJECTS: Project[] = [
     live: "https://links.kevinzheng.fyi/",
     repo: "https://github.com/x1yl/shorten",
     image: "/projects/kz-links.webp",
+    imageDark: "/projects/kz-links-dark.webp",
     imageAlt: "KZ Links homepage with a URL input and a shorten button",
     sections: [
       {
@@ -298,6 +303,7 @@ export const PROJECTS: Project[] = [
     live: "https://kevinzheng.fyi",
     repo: "https://github.com/x1yl/portfolio",
     image: "/projects/portfolio.webp",
+    imageDark: "/projects/portfolio-dark.webp",
     imageAlt:
       "Portfolio homepage with an animated Kevin Zheng signature, availability note, and selected work",
     sections: [

@@ -130,15 +130,37 @@ export default async function ProjectPage({ params }: Props) {
                   {hostname ?? project.title}
                 </span>
               </div>
-              <Image
-                src={project.image}
-                alt={project.imageAlt ?? `${project.title} screenshot`}
-                width={1440}
-                height={900}
-                sizes="(min-width: 1280px) 1152px, 100vw"
-                className="w-full"
-                priority
-              />
+              {project.imageDark ? (
+                <>
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt ?? `${project.title} screenshot`}
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 1280px) 1152px, 100vw"
+                    className="project-shot-light w-full"
+                    priority
+                  />
+                  <Image
+                    src={project.imageDark}
+                    alt={project.imageAlt ?? `${project.title} screenshot`}
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 1280px) 1152px, 100vw"
+                    className="project-shot-dark w-full"
+                  />
+                </>
+              ) : (
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt ?? `${project.title} screenshot`}
+                  width={1440}
+                  height={900}
+                  sizes="(min-width: 1280px) 1152px, 100vw"
+                  className="w-full"
+                  priority
+                />
+              )}
             </div>
             <figcaption className="micro mt-2">
               {project.live ? (

@@ -38,14 +38,26 @@ export default function Projects() {
                 className="block border-b-[1.5px] border-(--ink) bg-(--paper)"
               >
                 {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt ?? `${project.title} screenshot`}
-                    width={1440}
-                    height={900}
-                    sizes="(min-width: 768px) 45vw, 100vw"
-                    className="aspect-16/10 w-full object-cover transition-transform duration-300 hover:scale-[1.015]"
-                  />
+                  <>
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ?? `${project.title} screenshot`}
+                      width={1440}
+                      height={900}
+                      sizes="(min-width: 768px) 45vw, 100vw"
+                      className="project-shot-light aspect-16/10 w-full object-cover transition-transform duration-300 hover:scale-[1.015]"
+                    />
+                    {project.imageDark ? (
+                      <Image
+                        src={project.imageDark}
+                        alt={project.imageAlt ?? `${project.title} screenshot`}
+                        width={1440}
+                        height={900}
+                        sizes="(min-width: 768px) 45vw, 100vw"
+                        className="project-shot-dark aspect-16/10 w-full object-cover transition-transform duration-300 hover:scale-[1.015]"
+                      />
+                    ) : null}
+                  </>
                 ) : (
                   <div className="flex aspect-16/10 w-full items-center justify-center bg-(--brand-tint) p-8">
                     <span className="font-serif text-4xl font-semibold text-(--ink)">

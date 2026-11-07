@@ -929,3 +929,27 @@ body {
     margin: 2pt 0 0;
   }
 }
+
+/* Theme-aware project screenshots: show the dark capture when the site is dark. */
+.project-shot-light {
+  display: block;
+}
+.project-shot-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .project-shot-light {
+  display: none;
+}
+:root[data-theme="dark"] .project-shot-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .project-shot-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .project-shot-dark {
+    display: block;
+  }
+}
