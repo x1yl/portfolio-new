@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <SiteShell>
-      <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 py-24 text-center">
+      <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-3 py-24 text-center">
         <p className="micro mb-4">Errata</p>
         <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
           This page is missing from the edition.

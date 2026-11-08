@@ -9,7 +9,7 @@ export default function Home() {
 
   return (
     <SiteShell animateNav>
-      <section className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center px-6 py-16 text-center">
+      <section className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center px-3 py-16 text-center">
         <h1 className="sr-only">
           Kevin Zheng — mechatronics student and developer
         </h1>
@@ -60,7 +60,7 @@ export default function Home() {
       <section
         id="work"
         aria-labelledby="selected-work"
-        className="mx-auto w-full max-w-6xl scroll-mt-24 px-6 pb-24"
+        className="mx-auto w-full max-w-7xl scroll-mt-24 px-3 pb-24"
       >
         <div className="flex items-end justify-between gap-4 border-b-[1.5px] border-(--ink) pb-3">
           <h2 id="selected-work" className="micro">

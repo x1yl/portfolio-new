@@ -81,7 +81,7 @@ function Section({
 export default function Resume() {
   return (
     <SiteShell>
-      <div className="mx-auto max-w-6xl px-6 py-16 print:hidden">
+      <div className="mx-auto max-w-7xl px-3 py-16 print:hidden">
         <header className="mb-8 flex flex-wrap items-start justify-between gap-6 print:mb-4">
           <div>
             <p className="micro mb-2 print:hidden">Résumé</p>

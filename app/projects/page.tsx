@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Projects() {
   return (
     <SiteShell>
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-7xl px-3 py-16">
         <p className="micro mb-3">Projects</p>
         <h1 className="mb-5 font-serif text-4xl font-semibold md:text-5xl">
           Things I&apos;ve built.
@@ -26,7 +26,7 @@ export default function Projects() {
           I&apos;d change next.
         </p>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project) => (
             <article
               key={project.slug}

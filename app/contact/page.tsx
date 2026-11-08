@@ -45,8 +45,8 @@ const TOPICS = [
 export default function Contact() {
   return (
     <SiteShell>
-      <div className="mx-auto flex min-h-[75vh] max-w-6xl items-center px-6 py-16">
-        <div className="grid w-full items-start gap-10 md:grid-cols-[260px_1fr] md:gap-16">
+      <div className="mx-auto flex min-h-[75vh] max-w-7xl items-center px-3 py-16">
+        <div className="grid w-full items-start gap-10 md:grid-cols-[320px_1fr] md:gap-16">
           <div>
             <p className="micro mb-3">Contact</p>
             <h1 className="mb-10 font-serif text-4xl font-semibold md:text-5xl">

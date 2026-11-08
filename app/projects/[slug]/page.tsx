@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <SiteShell>
-      <article className="mx-auto max-w-6xl px-6 py-16">
+      <article className="mx-auto max-w-7xl px-3 py-16">
         <div className="micro flex items-center gap-2">
           <Link href="/projects" className="hover:text-(--brand)">
             Projects
