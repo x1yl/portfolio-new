@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.title} — Kevin Zheng`,
+      title: `${project.title} · Kevin Zheng`,
       description: project.summary,
       url: `/projects/${project.slug}`,
       images: project.image
@@ -60,216 +60,230 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <SiteShell>
-      <article className="mx-auto max-w-7xl px-3 py-16">
-        <div className="micro flex items-center gap-2">
-          <Link href="/projects" className="hover:text-(--brand)">
-            Projects
-          </Link>
-          <span aria-hidden>/</span>
-          <span>{project.title}</span>
-        </div>
-
-        <header className="mt-5">
-          <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
-            {project.title}
-          </h1>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-(--ink-soft)">
-            {project.summary}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs font-semibold">
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-(--brand) underline decoration-(--line) underline-offset-4"
-              >
-                Visit live site ↗
-              </a>
-            )}
-            {project.repo && (
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-(--ink-soft) underline decoration-(--line) underline-offset-4"
-              >
-                View code ↗
-              </a>
-            )}
+      <article>
+        <header className="band band--tight">
+          <div className="band-inner">
+            <p className="eyebrow mb-3">
+              <Link href="/projects" className="text-(--on-primary) no-underline hover:underline">
+                Projects
+              </Link>{" "}
+              / {project.type}
+            </p>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <h1 className="display-lg">{project.title}</h1>
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-(--on-primary-mute) opacity-85">
+                  {project.summary}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost btn-ghost-sm"
+                  >
+                    Visit live site ↗
+                  </a>
+                )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="arrow-link"
+                  >
+                    View code ↗
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </header>
 
-        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y-[1.5px] border-(--line) py-5 sm:grid-cols-4">
-          <div>
-            <dt className="micro mb-1">Role</dt>
-            <dd className="text-sm font-medium">{project.role}</dd>
-          </div>
-          <div>
-            <dt className="micro mb-1">Timeline</dt>
-            <dd className="text-sm font-medium">{project.year}</dd>
-          </div>
-          <div>
-            <dt className="micro mb-1">Type</dt>
-            <dd className="text-sm font-medium">{project.type}</dd>
-          </div>
-          <div>
-            <dt className="micro mb-1">Stack</dt>
-            <dd className="text-sm font-medium">{project.stack.slice(0, 2).join(", ")}</dd>
-          </div>
-        </dl>
-
-        {project.image ? (
-          <figure className="mt-10">
-            <div className="hard-card overflow-hidden">
-              <div className="flex items-center gap-2 border-b-[1.5px] border-(--ink) bg-(--brand-tint) px-3 py-2">
-                <span className="h-2.5 w-2.5 rounded-full border border-(--ink) bg-(--paper)" />
-                <span className="h-2.5 w-2.5 rounded-full border border-(--ink) bg-(--paper)" />
-                <span className="h-2.5 w-2.5 rounded-full border border-(--ink) bg-(--paper)" />
-                <span className="micro ml-2 truncate">
-                  {hostname ?? project.title}
-                </span>
+        <section className="band band--tight band--soft" aria-label="Project details">
+          <div className="band-inner">
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+              <div>
+                <dt className="eyebrow mb-2">Role</dt>
+                <dd className="text-base font-bold uppercase tracking-[0.4px]">
+                  {project.role}
+                </dd>
               </div>
-              {project.imageDark ? (
-                <>
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt ?? `${project.title} screenshot`}
-                    width={1440}
-                    height={900}
-                    sizes="(min-width: 1280px) 1152px, 100vw"
-                    className="project-shot-light w-full"
-                    priority
-                  />
-                  <Image
-                    src={project.imageDark}
-                    alt={project.imageAlt ?? `${project.title} screenshot`}
-                    width={1440}
-                    height={900}
-                    sizes="(min-width: 1280px) 1152px, 100vw"
-                    className="project-shot-dark w-full"
-                  />
-                </>
-              ) : (
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt ?? `${project.title} screenshot`}
-                  width={1440}
-                  height={900}
-                  sizes="(min-width: 1280px) 1152px, 100vw"
-                  className="w-full"
-                  priority
-                />
-              )}
-            </div>
-            <figcaption className="micro mt-2">
-              {project.live ? (
+              <div>
+                <dt className="eyebrow mb-2">Timeline</dt>
+                <dd className="text-base font-bold uppercase tracking-[0.4px]">
+                  {project.year}
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow mb-2">Type</dt>
+                <dd className="text-base font-bold uppercase tracking-[0.4px]">
+                  {project.type}
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow mb-2">Stack</dt>
+                <dd className="text-base font-bold uppercase tracking-[0.4px]">
+                  {project.stack.slice(0, 2).join(", ")}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section className="band band--tight" aria-label="Project screenshot">
+          <div className="band-inner">
+            {project.image ? (
+              <figure>
+                <div className="shot-frame">
+                  <div className="flex items-center gap-2 border-b border-(--hairline-on-dark) bg-(--canvas-night) px-4 py-3">
+                    <span className="h-2.5 w-2.5 rounded-full border border-(--hairline-on-dark)" />
+                    <span className="h-2.5 w-2.5 rounded-full border border-(--hairline-on-dark)" />
+                    <span className="h-2.5 w-2.5 rounded-full border border-(--hairline-on-dark)" />
+                    <span className="eyebrow ml-2 truncate">
+                      {hostname ?? project.title}
+                    </span>
+                  </div>
+                  {project.imageDark ? (
+                    <>
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt ?? `${project.title} screenshot`}
+                        width={1440}
+                        height={900}
+                        sizes="(min-width: 1280px) 1232px, 100vw"
+                        className="project-shot-light w-full"
+                        priority
+                      />
+                      <Image
+                        src={project.imageDark}
+                        alt={project.imageAlt ?? `${project.title} screenshot`}
+                        width={1440}
+                        height={900}
+                        sizes="(min-width: 1280px) 1232px, 100vw"
+                        className="project-shot-dark w-full"
+                      />
+                    </>
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ?? `${project.title} screenshot`}
+                      width={1440}
+                      height={900}
+                      sizes="(min-width: 1280px) 1232px, 100vw"
+                      className="w-full"
+                      priority
+                    />
+                  )}
+                </div>
+                <figcaption className="eyebrow mt-3">
+                  {project.live ? (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      Live view · {hostname} ↗
+                    </a>
+                  ) : (
+                    project.title
+                  )}
+                </figcaption>
+              </figure>
+            ) : (
+              <div className="card-dark flex min-h-48 flex-col items-center justify-center p-10 text-center">
+                <p className="eyebrow mb-2">Case study</p>
+                <p className="display-md">{project.title}</p>
+                <p className="eyebrow mt-3">{project.stack.join(" · ")}</p>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="band band--tight band--soft" aria-label="Case study">
+          <div className="band-inner space-y-12">
+            {project.sections.map((section, i) => (
+              <section
+                key={section.heading}
+                className="grid gap-4 border-b border-(--hairline-on-dark) pb-12 last:border-b-0 last:pb-0 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12"
+              >
+                <div>
+                  <p className="eyebrow mb-2">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h2 className="display-md">{section.heading}</h2>
+                </div>
+                <div className="max-w-3xl">
+                  {section.paragraphs?.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="body-lg mb-4 text-(--on-primary-mute) opacity-85 last:mb-0"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  {section.bullets && (
+                    <ul className="space-y-3">
+                      {section.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex gap-4 text-base leading-relaxed text-(--on-primary-mute) opacity-85"
+                        >
+                          <span
+                            aria-hidden
+                            className="mt-[0.65em] h-1.5 w-1.5 shrink-0 bg-(--on-primary)"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <section className="band band--tight" aria-label="Project navigation">
+          <div className="band-inner">
+            <div className="flex flex-wrap items-center gap-6 border-b border-(--hairline-on-dark) pb-8">
+              {project.repo && (
                 <a
-                  href={project.live}
+                  href={project.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-(--brand)"
+                  className="btn-ghost"
                 >
-                  Live view · {hostname} ↗
+                  View code ↗
                 </a>
-              ) : (
-                project.title
               )}
-            </figcaption>
-          </figure>
-        ) : (
-          <div className="hard-card mt-10 flex min-h-48 flex-col items-center justify-center bg-(--brand-tint) p-10 text-center">
-            <p className="micro mb-2">Case study</p>
-            <p className="font-serif text-3xl font-semibold">{project.title}</p>
-            <p className="micro mt-3">{project.stack.join(" · ")}</p>
+              <Link href="/projects" className="arrow-link ml-auto">
+                ← All projects
+              </Link>
+            </div>
+
+            <Link
+              href={`/projects/${nextProject.slug}`}
+              className="group mt-8 flex items-center justify-between gap-4 border border-(--hairline-on-dark) bg-(--canvas-night-soft) p-6 no-underline transition-colors hover:border-(--on-primary)"
+            >
+              <span>
+                <span className="eyebrow block">Next project</span>
+                <span className="display-md mt-2 block text-(--on-primary)">
+                  {nextProject.title}
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className="text-2xl text-(--on-primary) transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
           </div>
-        )}
-
-        <div className="mt-12 space-y-10">
-          {project.sections.map((section) => (
-            <section
-              key={section.heading}
-              className="grid gap-3 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
-            >
-              <h2 className="font-serif text-2xl font-semibold leading-tight">
-                {section.heading}
-              </h2>
-              <div className="max-w-3xl">
-                {section.paragraphs?.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mb-3 leading-relaxed text-(--ink-soft)"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-                {section.bullets && (
-                  <ul className="space-y-2">
-                    {section.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex gap-3 leading-relaxed text-(--ink-soft)"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-(--brand)"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center gap-4 border-t-[1.5px] border-(--ink) pt-6">
-          {project.live && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-hard no-underline"
-            >
-              Visit live site ↗
-            </a>
-          )}
-          {project.repo && (
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-sm font-semibold text-(--ink-soft) underline decoration-(--line) underline-offset-4 transition-colors hover:text-(--brand)"
-            >
-              View code ↗
-            </a>
-          )}
-          <Link
-            href="/projects"
-            className="ml-auto font-mono text-sm font-semibold text-(--ink-soft) underline decoration-(--line) underline-offset-4 transition-colors hover:text-(--brand)"
-          >
-            All projects
-          </Link>
-        </div>
-
-        <Link
-          href={`/projects/${nextProject.slug}`}
-          className="group mt-8 flex items-center justify-between gap-4 border-[1.5px] border-(--line) bg-(--surface) p-5 transition-colors hover:border-(--ink) hover:bg-(--brand-tint)"
-        >
-          <span>
-            <span className="micro block">Next project</span>
-            <span className="mt-1 block font-serif text-xl font-semibold">
-              {nextProject.title}
-            </span>
-          </span>
-          <span
-            aria-hidden
-            className="font-mono text-xl transition-transform group-hover:translate-x-1"
-          >
-            →
-          </span>
-        </Link>
+        </section>
       </article>
     </SiteShell>
   );

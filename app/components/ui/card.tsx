@@ -9,7 +9,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card"
       className={cn(
-        "rounded-xl border border-white/15 bg-white/8 backdrop-blur-md",
+        "rounded-lg border border-(--hairline-on-dark) bg-(--canvas-night-soft)",
         className,
       )}
       {...props}
@@ -31,7 +31,10 @@ function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
   return (
     <h3
       data-slot="card-title"
-      className={cn("font-serif text-2xl text-slate-50", className)}
+      className={cn(
+        "font-display text-2xl font-bold uppercase leading-tight tracking-[0.96px] text-(--on-primary)",
+        className,
+      )}
       {...props}
     />
   );
@@ -41,7 +44,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="card-description"
-      className={cn("text-base text-slate-100", className)}
+      className={cn("text-sm leading-relaxed text-(--on-primary-mute)", className)}
       {...props}
     />
   );

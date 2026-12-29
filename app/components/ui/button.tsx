@@ -7,24 +7,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/app/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium uppercase tracking-widest transition-[background-color,color,box-shadow,transform] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-100/65 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1419] [&_svg]:pointer-events-none [&_svg]:size-4",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[32px] border border-(--on-primary) bg-(--canvas-night) text-[13.008px] font-bold uppercase leading-[0.94] tracking-[1.17px] text-(--on-primary) no-underline transition-[background-color,color,opacity] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:pointer-events-none [&_svg]:size-4",
   {
     variants: {
       variant: {
-        default:
-          "bg-zinc-900 text-white shadow-sm hover:bg-zinc-800 active:scale-[0.99]",
-        secondary:
-          "bg-white/14 text-slate-50 border border-white/28 hover:bg-white/22 active:scale-[0.99]",
-        outline:
-          "border border-white/40 bg-transparent text-slate-50 hover:bg-white/16 active:scale-[0.99]",
-        ghost:
-          "bg-transparent text-slate-50 hover:bg-white/14 active:scale-[0.99]",
+        default: "hover:bg-(--on-primary) hover:text-(--canvas-night)",
+        secondary: "border-(--hairline-on-dark) hover:border-(--on-primary)",
+        outline: "hover:bg-(--on-primary) hover:text-(--canvas-night)",
+        ghost: "border-transparent hover:border-(--on-primary)",
       },
       size: {
-        default: "h-12 px-8 py-3",
-        sm: "h-9 rounded-full px-4",
-        lg: "h-14 rounded-full px-10 text-[0.8rem]",
-        icon: "h-10 w-10 rounded-full",
+        default: "h-[50px] px-6 py-[18px]",
+        sm: "h-10 px-[18px] text-[11px] tracking-[0.96px]",
+        lg: "h-[56px] px-8",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {

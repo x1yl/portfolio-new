@@ -17,10 +17,7 @@ function SheetOverlay({
 }: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
   return (
     <SheetPrimitive.Overlay
-      className={cn(
-        "fixed inset-0 z-50 bg-black/55 backdrop-blur-sm",
-        className,
-      )}
+      className={cn("fixed inset-0 z-50 bg-black/80", className)}
       {...props}
     />
   );
@@ -36,13 +33,13 @@ function SheetContent({
       <SheetOverlay />
       <SheetPrimitive.Content
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex h-full w-[86%] max-w-sm flex-col border-l-2 border-(--ink) bg-(--paper) p-6 text-(--ink) shadow-2xl",
+          "fixed inset-y-0 right-0 z-50 flex h-full w-[86%] max-w-sm flex-col border-l border-(--hairline-on-dark) bg-(--canvas-night) p-6 text-(--on-primary)",
           className,
         )}
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute right-4 top-4 rounded-full p-1 text-(--ink-soft) transition-colors hover:bg-(--brand-tint) hover:text-(--ink) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand)">
+        <SheetPrimitive.Close className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-(--on-primary) bg-transparent p-1 text-(--on-primary) transition-colors hover:bg-(--on-primary) hover:text-(--canvas-night) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           <X className="h-5 w-5" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>
@@ -63,7 +60,7 @@ function SheetTitle({
 }: React.ComponentProps<typeof SheetPrimitive.Title>) {
   return (
     <SheetPrimitive.Title
-      className={cn("font-serif text-2xl", className)}
+      className={cn("display-md", className)}
       {...props}
     />
   );
@@ -75,7 +72,7 @@ function SheetDescription({
 }: React.ComponentProps<typeof SheetPrimitive.Description>) {
   return (
     <SheetPrimitive.Description
-      className={cn("text-sm text-slate-300", className)}
+      className={cn("text-sm text-(--on-primary-mute)", className)}
       {...props}
     />
   );

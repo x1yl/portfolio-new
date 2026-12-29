@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SiteShell from "../components/SiteShell";
 import { SITE } from "../lib/site";
 
@@ -10,79 +9,64 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+const FACTS = [
+  { label: "Based in", value: SITE.location },
+  { label: "Studying", value: "Mechatronics & Robotics, Brooklyn Tech '27" },
+  { label: "GPA", value: "3.7" },
+  { label: "Looking for", value: "Summer 2027 internships in mechatronics & robotics" },
+];
+
 export default function About() {
   return (
     <SiteShell>
-      <div className="mx-auto max-w-7xl px-3 py-16">
-        <p className="micro mb-3">About</p>
-        <h1 className="mb-8 font-serif text-4xl font-semibold md:text-5xl">
-          Hey, I&apos;m Kevin.
-        </h1>
+      <section className="band band--soft" aria-labelledby="about-title">
+        <div className="band-inner">
+          <div className="band-head border-b border-(--hairline-on-dark) pb-5">
+            <h1 id="about-title" className="display-lg">
+              About
+            </h1>
+          </div>
+          <div className="grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-20">
+          <div className="space-y-6">
+            <p className="body-lg text-(--on-primary-mute) opacity-90">
+              I&apos;m a senior at Brooklyn Technical High School, class of
+              2027, in the Mechatronics &amp; Robotics program. I&apos;m
+              interested in the overlap between mechanical engineering and
+              software, and in the tools that live in that overlap.
+            </p>
+            <p className="body-lg text-(--on-primary-mute) opacity-90">
+              I also program the control system for FTC Team 27705, where I work
+              on RoadRunner drive code, sensor integration, and mechanism
+              control.
+            </p>
+            <p className="body-lg text-(--on-primary-mute) opacity-90">
+              Most of what I build starts with something I actually need. This
+              past year that meant a college application tracker, a question
+              bank for SAT practice, and a link shortener for the share URLs
+              that got too long. I care about interfaces that are fast,
+              readable, and honest about what they do.
+            </p>
+          </div>
 
-        <div className="max-w-3xl space-y-4 leading-relaxed text-(--ink)">
-          <p>
-            I&apos;m a senior at Brooklyn Technical High School, class of 2027,
-            in the Mechatronics &amp; Robotics program. I&apos;m interested in
-            the overlap between mechanical engineering and software — and in
-            the tools that live in that overlap.
-          </p>
-          <p>
-            I also program the control system for FTC Team 27705, where I work
-            on RoadRunner drive code, sensor integration, and mechanism
-            control.
-          </p>
-          <p>
-            Most of what I build starts with something I actually need. This
-            past year that meant a college application tracker, a question bank
-            for SAT practice, and a link shortener for the share URLs that got
-            too long. I care about interfaces that are fast, readable, and
-            honest about what they do.
-          </p>
+          <div>
+            <p className="eyebrow mb-4">At a glance</p>
+            <dl className="card-dark grid gap-0 overflow-hidden">
+              {FACTS.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="border-b border-(--hairline-on-dark) p-6 last:border-b-0"
+                >
+                  <dt className="eyebrow mb-2">{fact.label}</dt>
+                  <dd className="text-base font-bold uppercase leading-snug tracking-[0.4px] text-(--on-primary)">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          </div>
         </div>
-
-        <dl className="hard-card mt-10 grid gap-x-6 gap-y-5 p-6 sm:grid-cols-2">
-          <div>
-            <dt className="micro mb-1">Based in</dt>
-            <dd className="font-medium">{SITE.location}</dd>
-          </div>
-          <div>
-            <dt className="micro mb-1">Studying</dt>
-            <dd className="font-medium">
-              Mechatronics &amp; Robotics, Brooklyn Tech &apos;27
-            </dd>
-          </div>
-          <div>
-            <dt className="micro mb-1">GPA</dt>
-            <dd className="font-medium">3.7</dd>
-          </div>
-          <div>
-            <dt className="micro mb-1">Looking for</dt>
-            <dd className="font-medium">
-              Summer 2027 internships in mechatronics &amp; robotics
-            </dd>
-          </div>
-        </dl>
-
-        <div className="mt-16 flex flex-wrap items-center gap-4 border-t-[1.5px] border-(--ink) pt-6">
-          <Link href="/resume" className="btn-hard no-underline">
-            Full résumé →
-          </Link>
-          <a
-            href={`mailto:${SITE.email}`}
-            className="font-mono text-sm font-semibold text-(--ink-soft) underline decoration-(--line) underline-offset-4 transition-colors hover:text-(--brand)"
-          >
-            {SITE.email}
-          </a>
-          <a
-            href={SITE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-sm font-semibold text-(--ink-soft) underline decoration-(--line) underline-offset-4 transition-colors hover:text-(--brand)"
-          >
-            LinkedIn ↗
-          </a>
-        </div>
-      </div>
+      </section>
     </SiteShell>
   );
 }

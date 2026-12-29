@@ -71,7 +71,7 @@ export default function ContactForm() {
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         async
       />
-      <form onSubmit={handleSubmit} className="hard-card w-full space-y-4 p-6">
+      <form onSubmit={handleSubmit} className="card-dark w-full space-y-4 p-6">
         <Input
           name="subject"
           aria-label="Subject"
@@ -129,19 +129,21 @@ export default function ContactForm() {
         <Button
           type="submit"
           disabled={status === "sending"}
-          className="btn-hard w-full rounded-md! disabled:opacity-60"
+          className="w-full"
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </Button>
 
         <div aria-live="polite" className="min-h-5">
           {status === "sent" && (
-            <p className="text-sm font-medium text-(--brand)">
-              Sent — I&apos;ll get back to you soon.
+            <p className="text-sm font-bold uppercase tracking-[0.96px] text-(--on-primary)">
+              Sent. I&apos;ll get back to you soon.
             </p>
           )}
           {status === "error" && (
-            <p className="text-sm font-medium text-[#b3261e]">{error}</p>
+            <p className="text-sm font-bold uppercase tracking-[0.96px] text-(--on-primary) underline underline-offset-4">
+              {error}
+            </p>
           )}
         </div>
       </form>

@@ -1,6 +1,7 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ParallaxLink } from "./ParallaxLink";
+import { usePathname } from "next/navigation";
 import {
   Sheet,
   SheetClose,
@@ -27,52 +28,54 @@ export default function SiteShell({
   children: React.ReactNode;
   animateNav?: boolean;
 }) {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden">
+    <main className="relative">
       <a
         href="#main-content"
-        className="sr-only z-50 rounded-md bg-(--surface) px-4 py-2 font-semibold text-(--ink) focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:border-[1.5px] focus:border-(--ink)"
+        className="sr-only z-50 rounded-xs bg-(--on-primary) px-4 py-2 text-sm font-bold text-(--canvas-night) focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
 
-      {/* static background, tinted to sit on the paper */}
-      <div
-        aria-hidden
-        className="site-bg absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/background.webp')" }}
-      />
-      <div
-        aria-hidden
-        className="site-fade absolute inset-0 bg-linear-to-b from-transparent via-transparent to-(--paper)"
-      />
-
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b-2 border-(--ink) bg-(--paper) px-6 py-4 print:hidden md:px-12">
-        <ParallaxLink
+      <header
+        className={`site-header print:hidden ${scrolled ? "scrolled" : ""}`}
+      >
+        <Link
           href="/"
-          className={`font-serif text-xl font-semibold tracking-tight ${animateNav ? "animate-cascade" : ""}`}
+          className={`nav-brand ${animateNav ? "animate-cascade" : ""}`}
           style={animateNav ? { animationDelay: "0.1s" } : undefined}
         >
           Kevin Zheng
-        </ParallaxLink>
+        </Link>
         <div className="flex items-center gap-3">
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-8 md:flex"
           >
             {LINKS.map((item, i) => (
-              <ParallaxLink
+              <Link
                 key={item.href}
                 href={item.href}
-                className={`micro px-4 py-2 text-[12px]! transition-colors hover:text-(--brand) ${animateNav ? "animate-cascade" : ""}`}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`nav-link ${animateNav ? "animate-cascade" : ""}`}
                 style={
                   animateNav
-                    ? { animationDelay: `${0.2 + i * 0.15}s` }
+                    ? { animationDelay: `${0.2 + i * 0.1}s` }
                     : undefined
                 }
               >
                 {item.label}
-              </ParallaxLink>
+              </Link>
             ))}
           </nav>
           <ThemeToggle />
@@ -80,77 +83,66 @@ export default function SiteShell({
             <SheetTrigger asChild>
               <button
                 aria-label="Open menu"
-                className="flex h-10 w-10 items-center justify-center rounded-md border-[1.5px] border-(--ink) bg-(--surface) shadow-[2px_2px_0_var(--ink)] transition-all hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_var(--ink)] active:translate-x-px active:translate-y-px active:shadow-[1px_1px_0_var(--ink)] md:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-(--on-primary) bg-transparent text-(--on-primary) transition-colors hover:bg-(--on-primary) hover:text-(--canvas-night) md:hidden"
               >
-                <Menu className="h-5 w-5" strokeWidth={2.25} />
+                <Menu className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </SheetTrigger>
-            <SheetContent className="w-64">
+            <SheetContent className="w-72">
               <SheetTitle className="sr-only">Site menu</SheetTitle>
               <SheetDescription className="sr-only">
                 Links to the main pages of Kevin Zheng&apos;s portfolio.
               </SheetDescription>
-              <nav
-                aria-label="Mobile navigation"
-                className="mt-10 flex flex-col gap-1"
-              >
-                {LINKS.map((item) => (
-                  <SheetClose key={item.href} asChild>
-                    <Link
-                      href={item.href}
-                      className="rounded-lg px-4 py-3 font-serif text-xl transition-colors hover:bg-(--brand-tint)"
-                    >
-                      {item.label}
-                    </Link>
-                  </SheetClose>
-                ))}
-              </nav>
+              <div className="pt-4">
+                <p className="eyebrow mb-8">Menu</p>
+                <nav
+                  aria-label="Mobile navigation"
+                  className="flex flex-col gap-2"
+                >
+                  {LINKS.map((item) => (
+                    <SheetClose key={item.href} asChild>
+                      <Link
+                        href={item.href}
+                        className="display-md border-b border-(--hairline-on-dark) py-4 text-(--on-primary) no-underline transition-opacity hover:opacity-60"
+                      >
+                        {item.label}
+                      </Link>
+                    </SheetClose>
+                  ))}
+                </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
       </header>
 
-      <div id="main-content" className="relative z-10 flex-1">
+      <div id="main-content" className="relative z-10">
         {children}
       </div>
 
-      <footer className="micro relative z-10 flex flex-col justify-between gap-3 px-6 pb-20 pt-6 print:hidden sm:flex-row sm:pb-6 md:px-12">
-        <span>
-          © {new Date().getFullYear()} Kevin Zheng · Brooklyn, NY
-        </span>
-        <nav
-          aria-label="Social links"
-          className="flex flex-wrap gap-x-5 gap-y-2 sm:pr-16"
-        >
-          <a
-            href={SITE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-(--brand)"
+      <footer className="site-footer relative z-10 border-t border-(--hairline-on-dark) bg-(--canvas-night) print:hidden">
+        <div className="mx-auto flex max-w-[1344px] flex-col justify-between gap-4 px-5 pb-20 pt-8 sm:flex-row sm:items-center sm:pb-8 md:px-8">
+          <span className="micro">
+            © {new Date().getFullYear()} Kevin Zheng · Brooklyn, NY
+          </span>
+          <nav
+            aria-label="Social links"
+            className="flex flex-wrap gap-x-6 gap-y-2 sm:pr-16"
           >
-            GitHub
-          </a>
-          <a
-            href={SITE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-(--brand)"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={`mailto:${SITE.email}`}
-            className="transition-colors hover:text-(--brand)"
-          >
-            Email
-          </a>
-          <Link
-            href="/resume"
-            className="transition-colors hover:text-(--brand)"
-          >
-            Résumé
-          </Link>
-        </nav>
+            <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="nav-link">
+              GitHub
+            </a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="nav-link">
+              LinkedIn
+            </a>
+            <a href={`mailto:${SITE.email}`} className="nav-link">
+              Email
+            </a>
+            <Link href="/resume" className="nav-link">
+              Résumé
+            </Link>
+          </nav>
+        </div>
       </footer>
     </main>
   );

@@ -131,7 +131,7 @@ export default function MusicPlayer() {
   return (
     <div
       id="music-box"
-      className="fixed bottom-0 right-0 z-10 m-2.5 flex w-auto max-w-[calc(100vw-20px)] items-center justify-between rounded-[10px] border border-white/15 bg-[#121b20]/92 p-2.5 backdrop-blur-md print:hidden"
+      className="fixed bottom-0 right-0 z-10 m-2.5 flex w-auto max-w-[calc(100vw-20px)] items-center justify-between rounded-lg border border-(--hairline-on-dark) bg-(--canvas-night-soft) p-2.5 print:hidden"
     >
       {isPlaying && currentSong && (
         <Image
@@ -143,13 +143,13 @@ export default function MusicPlayer() {
           alt="Cover Art"
           width={32}
           height={32}
-          className="w-8 h-8 rounded-[5px] mr-2.5 block"
+          className="w-8 h-8 rounded-xs mr-2.5 block"
         />
       )}
       <div className="flex flex-col grow min-w-0 text-left justify-center">
         <p
           id="music-info"
-          className="text-base text-white m-0 p-0 leading-tight truncate"
+          className="text-sm text-(--on-primary) m-0 p-0 leading-tight truncate tracking-[0.32px]"
         >
           {isPlaying && currentSong ? (
             <a
@@ -169,7 +169,7 @@ export default function MusicPlayer() {
             href="https://25mxfu.bandcamp.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] text-slate-100/90 hover:text-white m-0 p-0 leading-tight transition-colors"
+            className="text-[10px] uppercase tracking-[0.96px] text-(--on-primary-mute) hover:text-(--on-primary) m-0 p-0 leading-tight transition-colors"
           >
             support my friend&apos;s music
           </a>
@@ -179,14 +179,14 @@ export default function MusicPlayer() {
         <TooltipTrigger asChild>
           <button
             id="music"
-            className="flex items-center justify-center w-8 h-8 border-none cursor-pointer rounded-full ml-0 hover:bg-gray-700 transition-colors shrink-0"
+            className="flex items-center justify-center w-9 h-9 border border-transparent cursor-pointer rounded-full ml-0 hover:border-(--on-primary) transition-colors shrink-0 bg-transparent"
             onClick={togglePlay}
             aria-label="Play or pause music"
           >
             {isPlaying ? (
-              <Pause className="w-5 h-5 text-white" />
+              <Pause className="w-4 h-4 text-(--on-primary)" />
             ) : (
-              <Play className="w-5 h-5 text-white" />
+              <Play className="w-4 h-4 text-(--on-primary)" />
             )}
           </button>
         </TooltipTrigger>
@@ -196,13 +196,13 @@ export default function MusicPlayer() {
         <TooltipTrigger asChild>
           <button
             id="music-skip"
-            className={`flex items-center justify-center w-8 h-8 border-none cursor-pointer rounded-full hover:bg-gray-700 transition-colors shrink-0 ${
-              isPlaying ? "block" : "hidden"
+            className={`flex items-center justify-center w-9 h-9 border border-transparent cursor-pointer rounded-full hover:border-(--on-primary) transition-colors shrink-0 bg-transparent ${
+              isPlaying ? "flex" : "hidden"
             }`}
             onClick={skipSong}
             aria-label="Skip current song"
           >
-            <SkipForward className="w-5 h-5 text-white" />
+            <SkipForward className="w-4 h-4 text-(--on-primary)" />
           </button>
         </TooltipTrigger>
         <TooltipContent>Skip</TooltipContent>

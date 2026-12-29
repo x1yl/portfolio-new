@@ -20,7 +20,7 @@ export default function CopyEmail() {
     <button
       type="button"
       onClick={copy}
-      className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-(--brand) underline underline-offset-4"
+      className="inline-flex items-center rounded-[32px] border border-(--on-primary) bg-(--canvas-night) px-4 py-2 text-[11px] font-bold uppercase leading-none tracking-[0.96px] text-(--on-primary) transition-colors hover:bg-(--on-primary) hover:text-(--canvas-night)"
       aria-live="polite"
     >
       {copied ? "Copied" : "Copy"}

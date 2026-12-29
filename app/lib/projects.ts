@@ -29,7 +29,7 @@ export const PROJECTS: Project[] = [
     role: "Programmer",
     type: "Competition robot",
     summary:
-      "The control system for FTC Team 27705's BIOBUZZ robot — RoadRunner mecanum drive, Pinpoint localization, Limelight vision, and PID-controlled mechanisms.",
+      "The control system for FTC Team 27705's BIOBUZZ robot: RoadRunner mecanum drive, Pinpoint localization, Limelight vision, and PID-controlled mechanisms.",
     stack: ["Java", "FTC SDK", "RoadRunner", "Limelight", "Pinpoint"],
     repo: "https://github.com/x1yl/Ftc-BioBuzz-27705",
     image: "/projects/ftc-robot.webp",
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     role: "Full-stack developer",
     type: "Collaborative web app",
     summary:
-      "A collaborative study platform where peers can focus together in real time — shared rooms, timers, and progress tracking.",
+      "A collaborative study platform where peers can focus together in real time, with shared rooms, timers, and progress tracking.",
     stack: ["TypeScript", "Next.js", "tRPC", "Prisma", "React", "Tailwind CSS"],
     live: "https://study-room-sooty.vercel.app/",
     repo: "https://github.com/x1yl/Study-Room",
@@ -118,14 +118,14 @@ export const PROJECTS: Project[] = [
     role: "Designer & developer",
     type: "Local-first web app",
     summary:
-      "A local-first tracker for college applications — deadlines, essays, checklists, and school-specific admissions data parsed from Overgrad pages.",
+      "A local-first tracker for college applications: deadlines, essays, checklists, and school-specific admissions data parsed from Overgrad pages.",
     stack: ["JavaScript", "localStorage", "Data parsing", "Python"],
     live: "https://college.kevinzheng.fyi",
     repo: "https://github.com/x1yl/college",
     image: "/projects/college-tracker.webp",
     imageDark: "/projects/college-tracker-dark.webp",
     imageAlt:
-      "College Application Tracker dashboard showing five colleges, deadlines, and application progress",
+      "College Application Tracker dashboard showing colleges, deadlines, and application progress",
     featured: true,
     sections: [
       {
@@ -140,7 +140,7 @@ export const PROJECTS: Project[] = [
           "Everything stored locally in the browser, with backup and restore",
           "Overgrad HTML parsing for cohort stats, deadlines, and cost data",
           "Per-school essay workspace, checklist, and notes",
-          "Whole-state share links compressed into the URL — no backend",
+          "Whole-state share links compressed into the URL, no backend",
           "Dark mode and a compact dashboard view",
         ],
       },
@@ -165,7 +165,7 @@ export const PROJECTS: Project[] = [
     role: "Vice President & web developer",
     type: "Club website",
     summary:
-      "The website for a 100+ member volunteer club — events, sign-ups, announcements, and resources in one place.",
+      "The website for a 100+ member volunteer club: events, sign-ups, announcements, and resources in one place.",
     stack: ["TypeScript", "Next.js", "tRPC", "Prisma", "React", "Tailwind CSS"],
     live: "https://bthsaction.org/",
     image: "/projects/bths-action.webp",
@@ -221,7 +221,7 @@ export const PROJECTS: Project[] = [
       {
         heading: "The problem",
         paragraphs: [
-          "Practice tests are behind a paywall or spread across PDFs. I wanted every available question, with explanations, in one place — and no account required.",
+          "Practice tests are behind a paywall or spread across PDFs. I wanted every available question, with explanations, in one place, with no account required.",
         ],
       },
       {
@@ -298,7 +298,7 @@ export const PROJECTS: Project[] = [
     role: "Designer & developer",
     type: "Personal site",
     summary:
-      "This site — a neo-brutalist “Academic Print” portfolio with an animated signature, light and dark themes, case studies, and a floating music player.",
+      "This site: a black-canvas portfolio with D-DIN display type, an animated signature, hairline structure, case studies, a résumé, and a floating music player.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
     live: "https://kevinzheng.fyi",
     repo: "https://github.com/x1yl/portfolio",
@@ -310,22 +310,22 @@ export const PROJECTS: Project[] = [
       {
         heading: "The problem",
         paragraphs: [
-          "A portfolio should feel like the person who made it, not a template. I wanted something that read like a printed page but still worked like a modern site.",
+          "A portfolio should feel like the person who made it, not a template. I wanted something bold and typographic: a black canvas, oversized uppercase type, and hairline structure that gets out of the way.",
         ],
       },
       {
         heading: "What I built",
         bullets: [
-          "A typography-led design system with Fraunces, Inter, and JetBrains Mono",
-          "A hand-drawn SVG signature that animates on load",
-          "Light and dark themes with no flash on first paint",
-          "Project case studies, an HTML resume, and a contact form behind Cloudflare Turnstile",
+          "A black-canvas design system in D-DIN with uppercase display tiers, hairline rules, and ghost pill buttons",
+          "A typography-led hero built around the animated SVG signature and hairline spec rows",
+          "Project case studies, an HTML résumé, and a contact form behind Cloudflare Turnstile",
+          "A floating music player that stays out of the way",
         ],
       },
       {
         heading: "The hard part",
         paragraphs: [
-          "Balancing personality with readability. The signature animation and paper texture are deliberately low-contrast so they never compete with the writing.",
+          "Keeping the page quiet while still feeling designed. The type does the work; hairlines, spacing, and a single ghost pill per band carry the structure.",
         ],
       },
       {

@@ -12,7 +12,7 @@ function Label({
   return (
     <LabelPrimitive.Root
       className={cn(
-        "text-sm font-serif tracking-wide text-slate-100",
+        "text-[12px] font-normal uppercase leading-[2] tracking-[0.96px] text-(--on-primary-mute)",
         className,
       )}
       {...props}

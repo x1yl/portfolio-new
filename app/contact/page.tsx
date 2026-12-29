@@ -7,7 +7,7 @@ import { SITE } from "../lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Kevin Zheng — mechatronics and robotics student and developer in Brooklyn, New York.",
+    "Get in touch with Kevin Zheng, mechatronics and robotics student and developer in Brooklyn, New York.",
   alternates: { canonical: "/contact" },
 };
 
@@ -34,33 +34,26 @@ const INFO = [
   },
 ];
 
-const TOPICS = [
-  "Mechatronics",
-  "Robotics",
-  "CAD & drafting",
-  "Web tools",
-  "Design systems",
-];
-
 export default function Contact() {
   return (
     <SiteShell>
-      <div className="mx-auto flex min-h-[75vh] max-w-7xl items-center px-3 py-16">
-        <div className="grid w-full items-start gap-10 md:grid-cols-[320px_1fr] md:gap-16">
-          <div>
-            <p className="micro mb-3">Contact</p>
-            <h1 className="mb-10 font-serif text-4xl font-semibold md:text-5xl">
-              Say hi.
+      <section className="band band--soft" aria-labelledby="contact-title">
+        <div className="band-inner">
+          <div className="band-head border-b border-(--hairline-on-dark) pb-5">
+            <h1 id="contact-title" className="display-lg">
+              Contact
             </h1>
+            <p className="eyebrow">Response within 24–48 hours</p>
+          </div>
+          <div className="grid items-start gap-12 md:grid-cols-[320px_minmax(0,1fr)] md:gap-16">
+          <div>
+            <p className="eyebrow mb-6">Direct</p>
 
-            <div className="space-y-6">
+            <div className="space-y-7">
               <div>
-                <p className="micro mb-1">Email</p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="break-all font-medium transition-colors hover:text-(--brand)"
-                  >
+                <p className="eyebrow mb-2">Email</p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a href={`mailto:${SITE.email}`} className="text-link break-all text-base">
                     {SITE.email}
                   </a>
                   <CopyEmail />
@@ -69,38 +62,30 @@ export default function Contact() {
 
               {INFO.map((item) => (
                 <div key={item.label}>
-                  <p className="micro mb-1">{item.label}</p>
+                  <p className="eyebrow mb-2">{item.label}</p>
                   {item.href ? (
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="break-all font-medium transition-colors hover:text-(--brand)"
+                      className="text-link break-all text-base"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <p>{item.value}</p>
+                    <p className="text-base font-bold uppercase tracking-[0.4px]">
+                      {item.value}
+                    </p>
                   )}
                 </div>
               ))}
             </div>
-
-            <div className="mt-8">
-              <p className="micro mb-2">Ask me about</p>
-              <div className="flex flex-wrap gap-2">
-                {TOPICS.map((topic) => (
-                  <span key={topic} className="chip text-xs">
-                    {topic}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
           <ContactForm />
+          </div>
         </div>
-      </div>
+      </section>
     </SiteShell>
   );
 }

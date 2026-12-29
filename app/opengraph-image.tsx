@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kevin Zheng — Mechatronics student and developer";
+export const alt = "Kevin Zheng · Mechatronics student and developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,21 +13,20 @@ export default function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#f5f4ef",
-          color: "#17191f",
-          border: "16px solid #17191f",
-          padding: "52px 60px",
-          fontFamily: "sans-serif",
+          background: "#000000",
+          color: "#ffffff",
+          padding: "64px 72px",
+          fontFamily: "Arial, sans-serif",
         }}
       >
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
-            fontFamily: "monospace",
             fontSize: 18,
-            letterSpacing: 4,
+            letterSpacing: 3,
             textTransform: "uppercase",
+            color: "#f0f0fa",
           }}
         >
           <span>Kevin Zheng</span>
@@ -40,33 +39,27 @@ export default function Image() {
             flexDirection: "column",
             justifyContent: "center",
             flex: 1,
+            paddingTop: 24,
           }}
         >
           <div
             style={{
-              width: 96,
-              height: 8,
-              background: "#0c7a5b",
-              marginBottom: 28,
-            }}
-          />
-          <div
-            style={{
-              fontSize: 88,
+              fontSize: 96,
               fontWeight: 700,
-              lineHeight: 1.02,
-              letterSpacing: -3,
-              maxWidth: 900,
+              lineHeight: 0.95,
+              letterSpacing: 3,
+              textTransform: "uppercase",
+              maxWidth: 960,
             }}
           >
             Mechatronics student &amp; developer.
           </div>
           <div
             style={{
-              marginTop: 24,
+              marginTop: 32,
               fontSize: 26,
-              lineHeight: 1.4,
-              color: "#4a4f58",
+              lineHeight: 1.5,
+              color: "#f0f0fa",
               maxWidth: 820,
             }}
           >
@@ -79,10 +72,12 @@ export default function Image() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            fontFamily: "monospace",
             fontSize: 16,
             letterSpacing: 2,
-            color: "#4a4f58",
+            textTransform: "uppercase",
+            color: "#f0f0fa",
+            borderTop: "1px solid #3a3a3f",
+            paddingTop: 24,
           }}
         >
           <span>Brooklyn, New York</span>

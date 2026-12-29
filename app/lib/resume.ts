@@ -58,7 +58,7 @@ export const LEADERSHIP: ResumeEntry[] = [
     date: "May 2024 – Present",
     bullets: [
       "Worked with the President to host monthly club meetings for 100+ members.",
-      "Maintain the club website, where members sign up for volunteer events — over 300 volunteer hours contributed.",
+      "Maintain the club website, where members sign up for volunteer events, with over 300 volunteer hours contributed.",
     ],
     href: "/projects/bths-action",
   },
@@ -98,7 +98,7 @@ export const RESUME_PROJECTS: ResumeEntry[] = [
     subtitle: "JavaScript, client-side data, Python",
     date: "2025–26",
     bullets: [
-      "Built a full SAT and PSAT question bank with filters, floating tools, and score tracking — entirely in the browser.",
+      "Built a full SAT and PSAT question bank with filters, floating tools, and score tracking, all in the browser.",
     ],
     href: "/projects/sat-practice",
   },
