@@ -27,11 +27,6 @@ const INFO = [
     value: "Brooklyn, New York",
     href: null,
   },
-  {
-    label: "Response time",
-    value: "24–48 hours",
-    href: null,
-  },
 ];
 
 export default function Contact() {
@@ -43,7 +38,6 @@ export default function Contact() {
             <h1 id="contact-title" className="display-lg">
               Contact
             </h1>
-            <p className="eyebrow">Response within 24–48 hours</p>
           </div>
           <div className="grid items-start gap-12 md:grid-cols-[320px_minmax(0,1fr)] md:gap-16">
           <div>

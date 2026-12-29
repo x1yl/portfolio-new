@@ -10,7 +10,7 @@ export type ResumeEntry = {
 export const EDUCATION: ResumeEntry[] = [
   {
     title: "Brooklyn Technical High School",
-    subtitle: "Mechatronics & Robotics Major · GPA: 3.7",
+    subtitle: "Mechatronics & Robotics Major · GPA: 4.0",
     location: "Brooklyn, NY",
     date: "Expected June 2027",
     bullets: [

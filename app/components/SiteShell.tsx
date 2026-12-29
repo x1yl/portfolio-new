@@ -121,7 +121,7 @@ export default function SiteShell({
       </div>
 
       <footer className="site-footer relative z-10 border-t border-(--hairline-on-dark) bg-(--canvas-night) print:hidden">
-        <div className="mx-auto flex max-w-[1344px] flex-col justify-between gap-4 px-5 pb-20 pt-8 sm:flex-row sm:items-center sm:pb-8 md:px-8">
+        <div className="flex w-full flex-col justify-between gap-4 px-5 pb-20 pt-8 sm:flex-row sm:items-center sm:pb-8 md:px-8">
           <span className="micro">
             © {new Date().getFullYear()} Kevin Zheng · Brooklyn, NY
           </span>

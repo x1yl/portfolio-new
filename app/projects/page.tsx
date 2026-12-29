@@ -21,7 +21,6 @@ export default function Projects() {
             <h1 id="projects-title" className="display-lg">
               Projects
             </h1>
-            <p className="eyebrow">{PROJECTS.length} case studies</p>
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((project) => (

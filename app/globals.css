@@ -290,7 +290,6 @@ body {
 }
 .hero-inner {
   width: 100%;
-  max-width: 1200px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -321,8 +320,6 @@ body {
 }
 .band-inner {
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
 }
 .band-head {
   display: flex;

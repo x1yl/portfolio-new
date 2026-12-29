@@ -24,7 +24,7 @@ export default function PrintResume() {
             <p className="print-only-resume__date">Expected June 2027</p>
           </div>
           <p className="print-only-resume__sub">
-            Mechatronics &amp; Robotics Major | GPA: 3.7
+            Mechatronics &amp; Robotics Major | GPA: 4.0
           </p>
           <ul>
             <li>

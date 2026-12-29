@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const FACTS = [
   { label: "Based in", value: SITE.location },
   { label: "Studying", value: "Mechatronics & Robotics, Brooklyn Tech '27" },
-  { label: "GPA", value: "3.7" },
+  { label: "GPA", value: "4.0" },
   { label: "Looking for", value: "Summer 2027 internships in mechatronics & robotics" },
 ];
 
@@ -29,22 +29,24 @@ export default function About() {
           <div className="grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-20">
           <div className="space-y-6">
             <p className="body-lg text-(--on-primary-mute) opacity-90">
-              I&apos;m a senior at Brooklyn Technical High School, class of
-              2027, in the Mechatronics &amp; Robotics program. I&apos;m
-              interested in the overlap between mechanical engineering and
-              software, and in the tools that live in that overlap.
+              Hi! I&apos;m Kevin, a senior at Brooklyn Technical High School in
+              the Mechatronics &amp; Robotics program, class of 2027. I&apos;m
+              based in Brooklyn, New York, and I&apos;m interested in the
+              overlap between mechanical engineering and software, and in the
+              tools that live in that overlap.
             </p>
             <p className="body-lg text-(--on-primary-mute) opacity-90">
-              I also program the control system for FTC Team 27705, where I work
-              on RoadRunner drive code, sensor integration, and mechanism
-              control.
+              I enjoy designing and building optimized websites and automated
+              systems, both on the software and hardware end. Many of my
+              projects start with a problem I actually have, and I like seeing
+              them through from scratch to finish.
             </p>
             <p className="body-lg text-(--on-primary-mute) opacity-90">
-              Most of what I build starts with something I actually need. This
-              past year that meant a college application tracker, a question
-              bank for SAT practice, and a link shortener for the share URLs
-              that got too long. I care about interfaces that are fast,
-              readable, and honest about what they do.
+              I program the control system for FTC Team 27705, where I work on
+              RoadRunner mecanum drive, Pinpoint localization, Limelight vision,
+              and PID-controlled mechanisms. I&apos;m also the vice president of
+              BTHS Action, where I help host monthly meetings for 100+ members
+              and maintain the club website.
             </p>
           </div>
 
