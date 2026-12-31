@@ -66,11 +66,12 @@ export const LEADERSHIP: ResumeEntry[] = [
 
 export const RESUME_PROJECTS: ResumeEntry[] = [
   {
-    title: "FTC Robot",
-    subtitle: "Java, FTC SDK, RoadRunner, Limelight, Pinpoint",
+    title: "FTC Robot & Simulator",
+    subtitle: "Java, Pedro Pathing, Limelight, Pinpoint, Three.js",
     date: "2026–27",
     bullets: [
-      "Programmed the control system for FTC Team 27705's BIOBUZZ robot, including RoadRunner mecanum drive, Pinpoint localization, Limelight vision, and PID-controlled mechanisms.",
+      "Programmed the control system for FTC Team 27705's BIOBUZZ robot with Pedro Pathing mecanum drive, Pinpoint localization, Limelight vision, and PID-controlled mechanisms.",
+      "Built a browser simulator for BIOBUZZ with in-browser Java OpModes, a 3D field, CAD robot physics, and full match scoring.",
     ],
     href: "/projects/ftc-robot",
   },
@@ -116,19 +117,18 @@ export const RESUME_PROJECTS: ResumeEntry[] = [
     subtitle: "TypeScript, Next.js, Tailwind CSS, React",
     date: "2026",
     bullets: [
-      "Designed and built this site, including its type system, theme toggle, signature animation, and case studies.",
+      "Designed and built this site, including its type system, light and dark themes, animated signature, and case studies.",
     ],
     href: "/projects/portfolio",
   },
 ];
 
 export const SKILL_GROUPS: Record<string, string[]> = {
-  Languages: ["TypeScript", "JavaScript", "Python", "Java", "HTML", "CSS"],
+  Languages: ["TypeScript", "JavaScript", "Python", "Java"],
   Frameworks: ["Next.js", "React", "Tailwind CSS", "Node.js", "tRPC", "Prisma"],
   Tools: ["Vercel", "Upstash", "Git & GitHub", "Figma", "Cloudflare"],
   Robotics: [
-    "FTC SDK",
-    "RoadRunner",
+    "Pedro Pathing",
     "Limelight",
     "Pinpoint",
     "PID control",
@@ -142,5 +142,4 @@ export const SKILL_GROUPS: Record<string, string[]> = {
     "Robotics Engineering",
     "CST 1101",
   ],
-  Interests: ["Mechanical engineering", "Robotics", "Design systems"],
 };

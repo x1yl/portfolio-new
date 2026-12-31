@@ -10,6 +10,7 @@ export type Project = {
   year: string;
   role: string;
   type: string;
+  discipline: "Hardware" | "Web" | "Tools";
   summary: string;
   stack: string[];
   live?: string;
@@ -26,43 +27,45 @@ export const PROJECTS: Project[] = [
     slug: "ftc-robot",
     title: "FTC Robot",
     year: "2026–27",
-    role: "Programmer",
-    type: "Competition robot",
+    role: "Developer",
+    type: "Browser robot simulator",
+    discipline: "Hardware",
     summary:
-      "The control system for FTC Team 27705's BIOBUZZ robot: RoadRunner mecanum drive, Pinpoint localization, Limelight vision, and PID-controlled mechanisms.",
-    stack: ["Java", "FTC SDK", "RoadRunner", "Limelight", "Pinpoint"],
-    repo: "https://github.com/x1yl/Ftc-BioBuzz-27705",
-    image: "/projects/ftc-robot.webp",
+      "A browser simulator for the FTC 2026–27 BIOBUZZ game, built around the ByteKnights V4 robot CAD with in-browser Java OpModes, physics, vision, and full match scoring.",
+    stack: ["TypeScript", "Three.js", "WebGL", "Vite", "Java runtime"],
+    live: "https://x1yl.github.io/biobuzz-sim/",
+    repo: "https://github.com/x1yl/biobuzz-sim",
+    image: "/projects/ftc-robot-v2.webp",
     imageAlt:
-      "Diagram of the FTC Team 27705 robot control stack showing TeleOp, MecanumDrive, Limelight, Pinpoint, and mechanisms",
+      "BIOBUZZ Sim browser simulator showing the 3D field, driver station, telemetry, and Java OpMode editor",
     featured: true,
     sections: [
       {
         heading: "The problem",
         paragraphs: [
-          "FTC robots have to move precisely, score reliably, and stay controllable under match pressure. Our BIOBUZZ robot needed autonomous pathing, vision alignment, and several mechanisms coordinated from one TeleOp.",
+          "We needed a way to test autonomous paths, shooter tuning, and match strategy without wearing down the robot or waiting for field time. A browser simulator lets us run FTC-style Java OpModes against a physics model of the real robot.",
         ],
       },
       {
         heading: "What I built",
         bullets: [
-          "RoadRunner mecanum drive with Pinpoint odometry for autonomous paths and field-centric control",
-          "Limelight 3A AprilTag detection for alignment and live telemetry",
-          "PID-controlled flywheel and adjustable hood for velocity-based shooting",
-          "Spindexer state machine with color sensing, sorter, and kicker",
-          "TeleOp and subsystem tuning OpModes for driver control and hardware testing",
+          "In-browser Java runtime for TeleOp and Autonomous OpModes, with a CodeMirror editor and live compile errors",
+          "Three.js field with ByteKnights V4 CAD meshes, mecanum drive and tire-slip physics, and a CAD-accurate shooter and turret",
+          "Simulated Limelight, Pinpoint odometry, servos, sensors, failure modes, and make-chance predictions",
+          "Full BIOBUZZ match loop: 30-second auto, transition, 2-minute teleop, scoring, fouls, ranking points, and CSV logs",
+          "Built-in rules reference, calibration guide, and scenario tests",
         ],
       },
       {
         heading: "The hard part",
         paragraphs: [
-          "Making the subsystems behave predictably together. The spindexer has to index, sort, and feed balls while the flywheel holds a target velocity, and the drive has to hold a pose while the operator aims. I separated each mechanism into a subsystem with explicit states and added tuning OpModes so we could test hardware without running a full match.",
+          "Keeping the browser runtime, robot API, and physics model in sync. The Java interpreter has to support the same classes and methods the OpModes use, and small geometry or control differences show up quickly in shooting accuracy and autonomous paths.",
         ],
       },
       {
         heading: "What I'd change",
         paragraphs: [
-          "Add automated tests around the state machines and log match data so tuning decisions come from repeated runs instead of one-off tests.",
+          "Add opponent robots and feed in more data from the actual robot so tuning in the simulator carries over with less manual calibration.",
         ],
       },
     ],
@@ -73,12 +76,13 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Full-stack developer",
     type: "Collaborative web app",
+    discipline: "Web",
     summary:
       "A collaborative study platform where peers can focus together in real time, with shared rooms, timers, and progress tracking.",
     stack: ["TypeScript", "Next.js", "tRPC", "Prisma", "React", "Tailwind CSS"],
     live: "https://study-room-sooty.vercel.app/",
     repo: "https://github.com/x1yl/Study-Room",
-    image: "/projects/study-room.webp",
+    image: "/projects/study-room-v2.webp",
     imageAlt: "Study Room landing page with the headline Study Better, Together",
     featured: true,
     sections: [
@@ -117,15 +121,16 @@ export const PROJECTS: Project[] = [
     year: "2025–26",
     role: "Designer & developer",
     type: "Local-first web app",
+    discipline: "Tools",
     summary:
       "A local-first tracker for college applications: deadlines, essays, checklists, and school-specific admissions data parsed from Overgrad pages.",
     stack: ["JavaScript", "localStorage", "Data parsing", "Python"],
     live: "https://college.kevinzheng.fyi",
     repo: "https://github.com/x1yl/college",
-    image: "/projects/college-tracker.webp",
-    imageDark: "/projects/college-tracker-dark.webp",
+    image: "/projects/college-tracker-v2.webp",
+    imageDark: "/projects/college-tracker-dark-v2.webp",
     imageAlt:
-      "College Application Tracker dashboard showing colleges, deadlines, and application progress",
+      "College Application Tracker landing page with the headline Every Application, One Place and a dashboard summary",
     featured: true,
     sections: [
       {
@@ -164,12 +169,13 @@ export const PROJECTS: Project[] = [
     year: "2024–Present",
     role: "Vice President & web developer",
     type: "Club website",
+    discipline: "Web",
     summary:
       "The website for a 100+ member volunteer club: events, sign-ups, announcements, and resources in one place.",
     stack: ["TypeScript", "Next.js", "tRPC", "Prisma", "React", "Tailwind CSS"],
     live: "https://bthsaction.org/",
-    image: "/projects/bths-action.webp",
-    imageDark: "/projects/bths-action-dark.webp",
+    image: "/projects/bths-action-v2.webp",
+    imageDark: "/projects/bths-action-dark-v2.webp",
     imageAlt:
       "BTHS Action homepage with a photo of club members in a school hallway",
     featured: true,
@@ -208,15 +214,16 @@ export const PROJECTS: Project[] = [
     year: "2025–26",
     role: "Developer",
     type: "Client-side study tool",
+    discipline: "Tools",
     summary:
       "A full SAT and PSAT question bank with filters, an answer-sheet bubble map, floating Desmos and Excalidraw, and score tracking.",
     stack: ["JavaScript", "Client-side", "Data parsing", "Python"],
     live: "https://sat.kevinzheng.fyi",
     repo: "https://github.com/x1yl/sat",
-    image: "/projects/sat-practice.webp",
-    imageDark: "/projects/sat-practice-dark.webp",
+    image: "/projects/sat-practice-v2.webp",
+    imageDark: "/projects/sat-practice-dark-v2.webp",
     imageAlt:
-      "SAT Practice section picker showing SAT and PSAT math and English question banks",
+      "SAT and PSAT Practice landing page with the headline Every Question, Every Rationale",
     sections: [
       {
         heading: "The problem",
@@ -253,14 +260,15 @@ export const PROJECTS: Project[] = [
     year: "2025–26",
     role: "Developer",
     type: "Serverless API",
+    discipline: "Tools",
     summary:
       "A serverless link shortener with a 30-day TTL, built for the college tracker's share URLs.",
     stack: ["Vercel", "Upstash", "Serverless", "JavaScript"],
     live: "https://links.kevinzheng.fyi/",
     repo: "https://github.com/x1yl/shorten",
-    image: "/projects/kz-links.webp",
-    imageDark: "/projects/kz-links-dark.webp",
-    imageAlt: "KZ Links homepage with a URL input and a shorten button",
+    image: "/projects/kz-links-v2.webp",
+    imageDark: "/projects/kz-links-dark-v2.webp",
+    imageAlt: "KZ Links homepage with the headline Long Links, Cut Short and a URL form",
     sections: [
       {
         heading: "The problem",
@@ -297,41 +305,42 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "Designer & developer",
     type: "Personal site",
+    discipline: "Web",
     summary:
-      "This site: a black-canvas portfolio with D-DIN display type, an animated signature, hairline structure, case studies, a résumé, and a floating music player.",
+      "This site: a monochrome portfolio with an animated signature, a canvas signal field, a hover work index, a filterable project explorer, case studies, a résumé, and a floating music player.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
     live: "https://kevinzheng.fyi",
-    repo: "https://github.com/x1yl/portfolio",
-    image: "/projects/portfolio.webp",
-    imageDark: "/projects/portfolio-dark.webp",
+    repo: "https://github.com/x1yl/portfolio-new",
+    image: "/projects/portfolio-v2.webp",
+    imageDark: "/projects/portfolio-dark-v2.webp",
     imageAlt:
-      "Portfolio homepage with an animated Kevin Zheng signature, availability note, and selected work",
+      "Portfolio homepage with a large animated Kevin Zheng signature, availability note, and a signal field background",
     sections: [
       {
         heading: "The problem",
         paragraphs: [
-          "A portfolio should feel like the person who made it, not a template. I wanted something bold and typographic: a black canvas, oversized uppercase type, and hairline structure that gets out of the way.",
+          "I wanted a portfolio that felt like my own work instead of a template, and that made the projects easy to scan without turning into a wall of text.",
         ],
       },
       {
         heading: "What I built",
         bullets: [
-          "A black-canvas design system in D-DIN with uppercase display tiers, hairline rules, and ghost pill buttons",
-          "A typography-led hero built around the animated SVG signature and hairline spec rows",
-          "Project case studies, an HTML résumé, and a contact form behind Cloudflare Turnstile",
-          "A floating music player that stays out of the way",
+          "A monochrome design system in D-DIN with light and dark themes, fixed gutters, and hairline structure",
+          "A kinetic hero with a canvas signal field, marquee ticker, and the animated Kevin Zheng signature",
+          "A hoverable work index and filterable project explorer that lead into full case studies",
+          "A résumé page, contact form behind Cloudflare Turnstile, and a floating music player",
         ],
       },
       {
         heading: "The hard part",
         paragraphs: [
-          "Keeping the page quiet while still feeling designed. The type does the work; hairlines, spacing, and a single ghost pill per band carry the structure.",
+          "Keeping the motion and layout from competing with the work. The canvas field, signature, ticker, and hover previews all had to stay readable and stay out of the way on every screen size.",
         ],
       },
       {
         heading: "What I'd change",
         paragraphs: [
-          "Keep the motion quieter and let the projects do more of the talking. This version is the start of that.",
+          "Add more project writeups and keep tightening the mobile and light mode details.",
         ],
       },
     ],

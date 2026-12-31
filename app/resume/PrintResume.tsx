@@ -122,14 +122,18 @@ export default function PrintResume() {
         <h2>PROJECTS</h2>
         <div className="print-only-resume__entry">
           <p className="print-only-resume__project">
-            <strong>FTC Robot</strong> | Java, FTC SDK, RoadRunner, Limelight,
-            Pinpoint
+            <strong>FTC Robot &amp; Simulator</strong> | Java, Pedro Pathing,
+            Limelight, Pinpoint, Three.js
           </p>
           <ul>
             <li>
               Programmed the control system for FTC Team 27705&rsquo;s BIOBUZZ
-              robot, including RoadRunner mecanum drive, Pinpoint localization,
+              robot with Pedro Pathing mecanum drive, Pinpoint localization,
               Limelight vision, and PID-controlled mechanisms.
+            </li>
+            <li>
+              Built a browser simulator for BIOBUZZ with in-browser Java
+              OpModes, a 3D field, CAD robot physics, and full match scoring.
             </li>
           </ul>
         </div>
@@ -168,8 +172,9 @@ export default function PrintResume() {
           </p>
           <ul>
             <li>
-              Designed and deployed a modern portfolio to showcase projects and
-              professional growth.
+              Designed and built a monochrome portfolio with light and dark
+              themes, an animated signature, project case studies, and a
+              floating music player.
             </li>
           </ul>
         </div>
@@ -178,8 +183,7 @@ export default function PrintResume() {
       <section>
         <h2>SKILLS</h2>
         <p className="print-only-resume__skills">
-          <strong>Languages:</strong> TypeScript · JavaScript · Python · Java ·
-          HTML · CSS
+          <strong>Languages:</strong> TypeScript · JavaScript · Python · Java
         </p>
         <p className="print-only-resume__skills">
           <strong>Frameworks:</strong> Next.js · React · Tailwind CSS ·
@@ -190,8 +194,8 @@ export default function PrintResume() {
           Cloudflare
         </p>
         <p className="print-only-resume__skills">
-          <strong>Robotics:</strong> FTC SDK · RoadRunner · Limelight ·
-          Pinpoint · PID control · AprilTag vision
+          <strong>Robotics:</strong> Pedro Pathing · Limelight · Pinpoint ·
+          PID control · AprilTag vision
         </p>
       </section>
     </div>

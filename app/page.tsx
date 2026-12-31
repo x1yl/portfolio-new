@@ -1,39 +1,64 @@
 import Link from "next/link";
-import SiteShell from "./components/SiteShell";
+import FieldCanvas from "./components/FieldCanvas";
+import Marquee from "./components/Marquee";
 import Signature from "./components/Signature";
+import SiteShell from "./components/SiteShell";
+import WorkIndex from "./components/WorkIndex";
 import { FEATURED_PROJECTS } from "./lib/projects";
 import { SITE } from "./lib/site";
 
-export default function Home() {
-  const tagline = `${SITE.role} in Brooklyn, New York.`;
+const CAPABILITIES = [
+  {
+    title: "Mechanical",
+    desc: "CAD, 3D printing, and mechanism design.",
+    tags: ["CAD", "3D printing", "Mechanisms"],
+  },
+  {
+    title: "Software",
+    desc: "I build websites and tools with TypeScript, Next.js, Python, and Java.",
+    tags: ["TypeScript", "Next.js", "Python", "Java"],
+  },
+  {
+    title: "Systems",
+    desc: "Control loops, computer vision, localization, and full-stack work.",
+    tags: ["Pedro Pathing", "Limelight", "Pinpoint", "PID"],
+  },
+];
 
+export default function Home() {
   return (
     <SiteShell animateNav>
-      <section className="hero-band" aria-labelledby="hero-title">
-        <div className="hero-inner">
+      <section className="hero-stage" aria-labelledby="hero-title">
+        <FieldCanvas className="hero-field" />
+
+        <div className="hero-content">
           <h1 id="hero-title" className="sr-only">
             Kevin Zheng, mechatronics student and developer
           </h1>
-          <div className="w-full max-w-2xl">
+          <div className="hero-signature">
             <Signature />
           </div>
 
           <p
-            className="lead body-lg max-w-2xl text-balance animate-fade-up"
+            className="hero-lead animate-fade-up"
             style={{ animationDelay: "0.25s" }}
           >
-            {tagline}
+            {SITE.role} in {SITE.location}.
           </p>
 
-          <p className="eyebrow animate-fade-up" style={{ animationDelay: "0.4s" }}>
+          <p
+            className="hero-avail animate-fade-up"
+            style={{ animationDelay: "0.4s" }}
+          >
+            <span className="signal-dot" aria-hidden="true" />
             {SITE.availability}
           </p>
 
           <div
-            className="mt-4 flex flex-col items-center gap-5 animate-fade-up sm:flex-row sm:gap-8"
+            className="hero-actions animate-fade-up"
             style={{ animationDelay: "0.55s" }}
           >
-            <a href={SITE.resumePdf} download className="btn-ghost">
+            <a href={SITE.resumePdf} download className="btn-solid">
               Résumé ↓
             </a>
             <a href="#work" className="arrow-link">
@@ -43,14 +68,25 @@ export default function Home() {
         </div>
       </section>
 
+      <Marquee
+        items={[
+          "TypeScript",
+          "Next.js",
+          "Java",
+          "Python",
+          "Pedro Pathing",
+          "Three.js",
+        ]}
+      />
+
       <section
         id="work"
         aria-labelledby="selected-work"
-        className="band scroll-mt-0"
+        className="band work-band scroll-mt-0"
       >
         <div className="band-inner">
-          <div className="band-head border-b border-(--hairline-on-dark) pb-5">
-            <h2 id="selected-work" className="display-lg">
+          <div className="section-head">
+            <h2 id="selected-work" className="section-title">
               Selected work
             </h2>
             <Link href="/projects" className="btn-ghost btn-ghost-sm">
@@ -58,31 +94,51 @@ export default function Home() {
             </Link>
           </div>
 
-          <ul>
-            {FEATURED_PROJECTS.map((project, i) => (
-              <li key={project.slug}>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="list-row group md:grid-cols-[4rem_minmax(0,1fr)_auto] md:items-baseline md:gap-6"
-                >
-                  <span className="eyebrow">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="display-md block transition-transform duration-200 group-hover:translate-x-1">
-                      {project.title}
-                    </span>
-                    <span className="mt-2 block max-w-2xl text-base leading-relaxed text-(--on-primary-mute) opacity-80">
-                      {project.summary}
-                    </span>
-                  </span>
-                  <span className="eyebrow md:text-right">{project.year}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <WorkIndex projects={FEATURED_PROJECTS} />
+        </div>
+      </section>
 
-          <div className="mt-10">
+      <section
+        aria-labelledby="capabilities-title"
+        className="band band--soft cap-band"
+      >
+        <div className="band-inner">
+          <div className="section-head">
+            <h2 id="capabilities-title" className="section-title">
+              Skills
+            </h2>
+          </div>
+
+          <div className="cap-grid">
+            {CAPABILITIES.map((item) => (
+              <article key={item.title} className="cap-card">
+                <h3 className="cap-title">{item.title}</h3>
+                <p className="cap-desc">{item.desc}</p>
+                <div className="cap-tags">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band about-teaser-band" aria-labelledby="about-teaser">
+        <div className="band-inner about-teaser-grid">
+          <h2 id="about-teaser" className="section-title">
+            About
+          </h2>
+          <div>
+            <p className="about-teaser-copy">
+              I&apos;m a senior at Brooklyn Technical High School in the
+              Mechatronics &amp; Robotics program. I program the control system
+              for FTC Team 27705, help lead BTHS Action, and build web tools for
+              problems I run into.
+            </p>
             <Link href="/about" className="arrow-link">
               More about me →
             </Link>

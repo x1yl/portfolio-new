@@ -11,7 +11,7 @@ export default function NotFound() {
     <SiteShell>
       <section className="band" aria-labelledby="notfound-title">
         <div className="band-inner flex flex-col items-center gap-5 py-16 text-center">
-          <p className="eyebrow">404</p>
+          <p className="meta-text">404</p>
           <h1 id="notfound-title" className="display-lg max-w-[18ch]">
             Page not found.
           </h1>

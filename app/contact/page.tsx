@@ -32,51 +32,60 @@ const INFO = [
 export default function Contact() {
   return (
     <SiteShell>
-      <section className="band band--soft" aria-labelledby="contact-title">
+      <section className="page-hero" aria-labelledby="contact-title">
         <div className="band-inner">
-          <div className="band-head border-b border-(--hairline-on-dark) pb-5">
-            <h1 id="contact-title" className="display-lg">
-              Contact
-            </h1>
-          </div>
+          <h1 id="contact-title" className="page-title">
+            Contact
+          </h1>
+          <p className="page-sub">
+            Email me at{" "}
+            <a href={`mailto:${SITE.email}`} className="text-link">
+              {SITE.email}
+            </a>{" "}
+            or use the form below.
+          </p>
+        </div>
+      </section>
+
+      <section className="band band--soft" aria-label="Contact options">
+        <div className="band-inner">
           <div className="grid items-start gap-12 md:grid-cols-[320px_minmax(0,1fr)] md:gap-16">
-          <div>
-            <p className="eyebrow mb-6">Direct</p>
-
-            <div className="space-y-7">
-              <div>
-                <p className="eyebrow mb-2">Email</p>
-                <div className="flex flex-wrap items-center gap-4">
-                  <a href={`mailto:${SITE.email}`} className="text-link break-all text-base">
-                    {SITE.email}
-                  </a>
-                  <CopyEmail />
-                </div>
-              </div>
-
-              {INFO.map((item) => (
-                <div key={item.label}>
-                  <p className="eyebrow mb-2">{item.label}</p>
-                  {item.href ? (
+            <div>
+              <div className="space-y-7">
+                <div>
+                  <p className="meta-label">Email</p>
+                  <div className="flex flex-wrap items-center gap-4">
                     <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={`mailto:${SITE.email}`}
                       className="text-link break-all text-base"
                     >
-                      {item.value}
+                      {SITE.email}
                     </a>
-                  ) : (
-                    <p className="text-base font-bold uppercase tracking-[0.4px]">
-                      {item.value}
-                    </p>
-                  )}
+                    <CopyEmail />
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          <ContactForm />
+                {INFO.map((item) => (
+                  <div key={item.label}>
+                    <p className="meta-label">{item.label}</p>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link break-all text-base"
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p className="text-base font-bold">{item.value}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <ContactForm />
           </div>
         </div>
       </section>

@@ -134,6 +134,13 @@ export default function MusicPlayer() {
       className="fixed bottom-0 right-0 z-10 m-2.5 flex w-auto max-w-[calc(100vw-20px)] items-center justify-between rounded-lg border border-(--hairline-on-dark) bg-(--canvas-night-soft) p-2.5 print:hidden"
     >
       {isPlaying && currentSong && (
+        <span className="music-eq" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+      )}
+      {isPlaying && currentSong && (
         <Image
           id="music-cover"
           src={
