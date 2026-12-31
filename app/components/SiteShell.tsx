@@ -12,7 +12,6 @@ import {
 } from "./ui/sheet";
 import { Menu } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-import LocalTime from "./LocalTime";
 import { SITE } from "../lib/site";
 
 const LINKS = [
@@ -141,37 +140,22 @@ export default function SiteShell({
 
       <footer className="site-footer relative z-10 print:hidden">
         <div className="footer-inner">
-          <div className="footer-top">
-            <div className="footer-brand">
-              <Link className="footer-brand-link" href="/">
-                Kevin Zheng
-              </Link>
-              <p className="footer-tagline">
-                Mechatronics student &amp; developer, building across hardware and
-                software.
-              </p>
-            </div>
-            <nav aria-label="Footer" className="footer-links">
-              <Link href="/projects">Projects</Link>
-              <Link href="/about">About</Link>
-              <Link href="/resume">Résumé</Link>
-              <Link href="/contact">Contact</Link>
-              <a href={SITE.github} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-              <a href={`mailto:${SITE.email}`}>Email</a>
-            </nav>
-          </div>
-          <div className="footer-legal">
-            <span>
-              © {new Date().getFullYear()} Kevin Zheng · kevinzheng.fyi · Brooklyn,
-              NY · <LocalTime />
-            </span>
-            <span>{SITE.availability}</span>
-          </div>
+          <span className="footer-copy">
+            © {new Date().getFullYear()} Kevin Zheng · kevinzheng.fyi
+          </span>
+          <nav aria-label="Footer" className="footer-links">
+            <Link href="/projects">Projects</Link>
+            <Link href="/about">About</Link>
+            <Link href="/resume">Résumé</Link>
+            <Link href="/contact">Contact</Link>
+            <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href={`mailto:${SITE.email}`}>Email</a>
+          </nav>
         </div>
       </footer>
     </main>
